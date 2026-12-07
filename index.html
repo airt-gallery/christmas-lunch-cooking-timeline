@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="airt-id" content="christmas-lunch-cooking-timeline">
+<meta name="airt-version" content="1.0">
+<title>Christmas lunch cooking timeline</title>
+<style>
+:root{--sea:#0b6e99;--deep:#08506f;--sand:#fff6e0;--gum:#2e7d4f;--coral:#d9472b;--sun:#ffc93c;--ink:#1f2a30;--muted:#5d6b72;--line:#ecd9ad;--card:#fff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--sand);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:0 12px 40px}
+header.top{background:var(--sea);color:#fff;padding:16px 14px 14px;border-bottom:6px solid var(--sun);text-align:center}
+header.top h1{margin:0;font-size:24px;line-height:1.2}
+header.top p{margin:6px 0 0;font-size:15px;opacity:.95}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;margin-top:14px}
+h2{font-size:19px;margin:0 0 8px;color:var(--deep)}
+.small{font-size:14px;color:var(--muted);margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:stretch}
+.row .grow{flex:1 1 160px;min-width:0}
+input[type=text],input[type=number],input[type=time]{width:100%;min-height:48px;font:inherit;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink)}
+input[type=time]{font-size:22px;font-weight:700;max-width:220px}
+input:focus{outline:3px solid var(--sun);outline-offset:1px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.nums label{font-size:14px;font-weight:600;color:var(--deep);display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-width:0}
+.tick{display:flex;align-items:center;gap:10px;min-height:48px;margin-top:8px;font-weight:600;cursor:pointer}
+.tick input{width:28px;height:28px;margin:0;accent-color:var(--gum)}
+button.b{min-height:48px;min-width:48px;padding:8px 16px;border-radius:10px;border:2px solid var(--gum);background:#fff;color:var(--gum);font:inherit;font-weight:700;cursor:pointer}
+button.b.main{background:var(--gum);color:#fff}
+button.b.big{flex:1 1 200px;font-size:19px;min-height:56px}
+button.b.warn{border-color:var(--coral);color:var(--coral)}
+button.b.warn.armed{background:var(--coral);color:#fff}
+ul.list{list-style:none;margin:10px 0 0;padding:0}
+ul.list li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0 8px 10px;border-top:1px solid var(--line)}
+ul.list li:first-child{border-top:0}
+ul.list li .info{flex:1 1 150px;min-width:0}
+ul.list li .btns{display:flex;gap:8px;margin-left:auto}
+ul.list li .nm{font-weight:700;overflow-wrap:anywhere}
+ul.list li .det{font-size:14px;color:var(--muted)}
+ul.list li button{min-height:44px;padding:6px 12px;font-size:15px}
+ul.list li.editing{background:#fff3cf;border-radius:8px}
+.msg{min-height:22px;margin:10px 0 0;font-weight:600;color:var(--gum)}
+.msg.err{color:var(--coral);background:#fdece8;border-left:6px solid var(--coral);padding:8px 10px;border-radius:8px}
+ol.tl{list-style:none;margin:10px 0 0;padding:0}
+ol.tl li{display:flex;gap:12px;align-items:baseline;padding:9px 6px;border-top:1px solid var(--line)}
+ol.tl li:first-child{border-top:0}
+ol.tl .t{flex:0 0 92px;font-weight:800;font-size:18px;color:var(--deep);white-space:nowrap}
+ol.tl .w{flex:1;min-width:0;overflow-wrap:anywhere}
+ol.tl .day{display:inline-block;margin-left:6px;font-size:12px;font-weight:700;background:var(--sun);color:#3a2a00;border-radius:6px;padding:1px 6px}
+ol.tl li.k-oven .t{color:var(--coral)}
+ol.tl li.k-serve{background:var(--gum);color:#fff;border-radius:10px;border-top:0;margin-top:6px}
+ol.tl li.k-serve .t{color:#fff}
+.sum{font-weight:700;color:var(--deep);margin:4px 0 0}
+.clash{background:#fff3cf;border-left:6px solid #c99700;border-radius:8px;padding:8px 10px;margin-top:10px;font-size:15px;overflow-wrap:anywhere}
+.safe{background:#e9f4f9;border-left:6px solid var(--sea)}
+.safe ul{margin:6px 0 0;padding-left:20px}
+.safe li{margin:4px 0}
+.foot{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:360px){.nums{grid-template-columns:1fr 1fr}ol.tl .t{flex-basis:84px;font-size:17px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Christmas lunch cooking timeline</h1>
+  <p>Pick when you eat, add your dishes, and get a start time for every step.</p>
+</header>
+<main class="wrap">
+  <section class="card">
+    <h2>1. When do you want to eat?</h2>
+    <input type="time" id="serve" value="13:00" aria-label="Serving time">
+    <p class="small">Everything works backwards from this time.</p>
+  </section>
+
+  <section class="card">
+    <h2 id="formTitle">2. Add a dish</h2>
+    <input type="text" id="dishName" maxlength="40" autocomplete="off" placeholder="Dish name, e.g. Glazed ham" aria-label="Dish name">
+    <div class="nums">
+      <label>Prep (min)<input type="number" id="prep" min="0" max="1440" step="1" inputmode="numeric" placeholder="0"></label>
+      <label>Cook (min)<input type="number" id="cook" min="0" max="1440" step="1" inputmode="numeric" placeholder="0"></label>
+      <label>Rest or cool (min)<input type="number" id="rest" min="0" max="1440" step="1" inputmode="numeric" placeholder="0"></label>
+    </div>
+    <label class="tick"><input type="checkbox" id="oven"> Goes in the oven</label>
+    <div class="row">
+      <button class="b main big" id="addDish" type="button">Add dish</button>
+      <button class="b" id="cancelEdit" type="button" hidden>Cancel</button>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <p class="small"><span id="dishCount">No dishes yet</span>. Use the times from your own recipe or packet.</p>
+    <ul class="list" id="dishes" aria-label="Dishes"></ul>
+  </section>
+
+  <section class="card">
+    <h2>3. Your timeline</h2>
+    <p class="small" id="empty">Add a dish to see your timeline.</p>
+    <p class="sum" id="sum" hidden></p>
+    <div id="clashes"></div>
+    <ol class="tl" id="timeline" aria-label="Timeline"></ol>
+  </section>
+
+  <section class="card safe">
+    <h2>Food safety, the general rules</h2>
+    <ul>
+      <li>Keep hot food hot and cold food cold. Keep perishable food in the fridge at 5°C or colder.</li>
+      <li>Check meat and poultry are cooked right through. A meat thermometer helps.</li>
+      <li>Don't leave cooked food out for more than 2 hours. Put leftovers in the fridge straight away.</li>
+    </ul>
+    <p class="small">A general guide only. For more, see Food Standards Australia New Zealand.</p>
+  </section>
+
+  <section class="card">
+    <h2>Start again</h2>
+    <div class="row"><button class="b warn" id="reset" type="button">Clear everything</button></div>
+    <p class="small">Needs two taps, so nothing is cleared by accident. Saved on this device only. No account, and nothing is sent anywhere.</p>
+  </section>
+  <p class="foot">AiRT Official · Christmas lunch cooking timeline · v1.0 · github.com/airt-gallery</p>
+</main>
+
+<script>
+(function(){
+"use strict";
+var KEY = "christmas-lunch-cooking-timeline-data";
+var MAXD = 30, MAXLEN = 40, MAXMIN = 1440;
+var state = fresh();
+var editing = null;    // id of the dish being edited
+var armed = {};        // two-tap buttons
+
+function $(id){ return document.getElementById(id); }
+function fresh(){ return {v: 1, serve: "13:00", dishes: [], next: 1}; }
+function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function tidy(s){ return String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim().slice(0, MAXLEN); }
+function same(a, b){ return a.toLocaleLowerCase("en-AU") === b.toLocaleLowerCase("en-AU"); }
+function okTime(t){ return typeof t === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(t); }
+function okMin(n){ return typeof n === "number" && isFinite(n) && Math.floor(n) === n && n >= 0 && n <= MAXMIN; }
+function toMin(t){ return parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3), 10); }
+function dur(m){ var h = Math.floor(m / 60), r = m % 60; return h ? (h + " h" + (r ? " " + r + " min" : "")) : (r + " min"); }
+
+// ---- clock times: minutes from midnight on lunch day, can be negative (the day before) ----
+function clock(m){
+  var day = Math.floor(m / 1440), x = m - day * 1440;
+  var h = Math.floor(x / 60), mm = x % 60, ap = h < 12 ? "am" : "pm", h12 = h % 12 === 0 ? 12 : h % 12;
+  return {time: h12 + ":" + (mm < 10 ? "0" : "") + mm + " " + ap, day: day,
+          dayLabel: day === 0 ? "" : day === -1 ? "Day before" : day < 0 ? (-day) + " days before" : "Next day"};
+}
+
+// ---- the heart of it: work backwards from the serving time ----
+// serve - rest = done cooking; minus cook = start cooking; minus prep = start prepping.
+var ORDER = {prep: 0, cook: 1, rest: 2, ready: 2, serve: 3};
+function schedule(serve, dishes){
+  var S = toMin(serve), steps = [], ovens = [];
+  dishes.forEach(function(d, i){
+    var done = S - d.rest, start = done - d.cook, prep = start - d.prep;
+    if (d.prep > 0) steps.push({min: prep, kind: "prep", i: i, text: "Start prepping: " + d.name + " (" + dur(d.prep) + ")"});
+    if (d.cook > 0) steps.push({min: start, kind: d.oven ? "oven" : "cook", i: i, text: (d.oven ? "Into the oven: " : "Start cooking: ") + d.name + " (" + dur(d.cook) + ")"});
+    if (d.cook > 0 && d.rest > 0) steps.push({min: done, kind: "rest", i: i, text: (d.oven ? "Out of the oven: " : "Done cooking: ") + d.name + ", rest or cool for " + dur(d.rest)});
+    if (d.cook === 0 && d.rest > 0) steps.push({min: done, kind: "rest", i: i, text: "Ready: " + d.name + ", rest or chill for " + dur(d.rest)});
+    if (d.oven && d.cook > 0) ovens.push({i: i, from: start, to: done});
+  });
+  steps.sort(function(a, b){ return a.min - b.min || ORDER[a.kind === "oven" ? "cook" : a.kind] - ORDER[b.kind === "oven" ? "cook" : b.kind] || a.i - b.i; });
+  steps.push({min: S, kind: "serve", i: -1, text: "Serve lunch. Merry Christmas!"});
+  steps.forEach(function(s){ var c = clock(s.min); s.time = c.time; s.day = c.day; s.dayLabel = c.dayLabel; });
+  var clashes = [];
+  for (var a = 0; a < ovens.length; a++) for (var b = a + 1; b < ovens.length; b++) {
+    var from = Math.max(ovens[a].from, ovens[b].from), to = Math.min(ovens[a].to, ovens[b].to);
+    if (from < to) clashes.push({a: ovens[a].i, b: ovens[b].i, from: from, to: to,
+      text: "Oven clash: " + dishes[ovens[a].i].name + " and " + dishes[ovens[b].i].name + " are both in the oven from " + clock(from).time + " to " + clock(to).time + ". That's fine if they fit together at the same heat. If not, change a time."});
+  }
+  return {steps: steps, clashes: clashes, first: steps.length ? steps[0].min : S};
+}
+
+// ---- saving: this device only ----
+function clean(raw){
+  var s = fresh();
+  if (!raw || typeof raw !== "object") return s;
+  if (okTime(raw.serve)) s.serve = raw.serve;
+  var seen = [];
+  (Array.isArray(raw.dishes) ? raw.dishes : []).forEach(function(d){
+    if (!d || typeof d !== "object" || s.dishes.length >= MAXD) return;
+    var nm = tidy(d.name);
+    if (!nm || !okMin(d.prep) || !okMin(d.cook) || !okMin(d.rest) || d.prep + d.cook + d.rest === 0) return;
+    if (seen.some(function(x){ return same(x, nm); })) return;
+    seen.push(nm);
+    s.dishes.push({id: s.next++, name: nm, prep: d.prep, cook: d.cook, rest: d.rest, oven: d.oven === true});
+  });
+  return s;
+}
+function load(){
+  var raw = null;
+  try { raw = JSON.parse(localStorage.getItem(KEY)); } catch (e) { raw = null; }
+  state = clean(raw); editing = null; disarmAll(); fillForm(null); render();
+}
+function save(){
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { say("Couldn't save on this device. Your changes stay until you close the page.", true); }
+}
+function say(t, err){ var m = $("msg"); m.textContent = t; m.className = err ? "msg err" : "msg"; }
+
+// ---- adding, editing and deleting dishes ----
+function readNum(id){
+  var v = $(id).value.trim();
+  if (v === "") return 0;
+  if (!/^\d+$/.test(v)) return NaN;
+  return parseInt(v, 10);
+}
+function fillForm(d){
+  $("dishName").value = d ? d.name : ""; $("prep").value = d ? String(d.prep) : ""; $("cook").value = d ? String(d.cook) : "";
+  $("rest").value = d ? String(d.rest) : ""; $("oven").checked = d ? d.oven : false;
+  $("addDish").textContent = d ? "Save changes" : "Add dish"; $("cancelEdit").hidden = !d;
+  $("formTitle").textContent = d ? "2. Edit a dish" : "2. Add a dish";
+}
+function submit(){
+  var nm = tidy($("dishName").value), p = readNum("prep"), c = readNum("cook"), r = readNum("rest");
+  if (!nm) return say("Type a dish name first.", true);
+  if (!okMin(p) || !okMin(c) || !okMin(r)) return say("Times are whole minutes, from 0 to 1440 (24 hours).", true);
+  if (p + c + r === 0) return say("Add a prep, cook or rest time for " + nm + ".", true);
+  var clash = state.dishes.filter(function(d){ return d.id !== editing && same(d.name, nm); })[0];
+  if (clash) return say(clash.name + " is already in the list. Give it a different name.", true);
+  var oven = $("oven").checked;
+  if (editing !== null) {
+    var d = byId(editing);
+    if (d) { d.name = nm; d.prep = p; d.cook = c; d.rest = r; d.oven = oven; }
+    editing = null; say("Saved changes to " + nm + ".");
+  } else {
+    if (state.dishes.length >= MAXD) return say("That's the limit of " + MAXD + " dishes.", true);
+    state.dishes.push({id: state.next++, name: nm, prep: p, cook: c, rest: r, oven: oven});
+    say("Added " + nm + ".");
+  }
+  fillForm(null); save(); render();
+}
+function byId(id){ return state.dishes.filter(function(d){ return d.id === id; })[0]; }
+function edit(id){ var d = byId(id); if (!d) return; editing = id; fillForm(d); say("Editing " + d.name + ". Change it, then tap Save changes."); render(); $("dishName").focus(); }
+function cancelEdit(){ editing = null; fillForm(null); say(""); render(); }
+function del(id, btn){
+  var k = "d" + id, d = byId(id); if (!d) return;
+  if (!armed[k]) { disarmAll(); armed[k] = setTimeout(disarmAll, 5000); btn.classList.add("armed"); btn.textContent = "Tap again to delete"; return; }
+  disarmAll();
+  state.dishes = state.dishes.filter(function(x){ return x.id !== id; });
+  if (editing === id) { editing = null; fillForm(null); }
+  say("Deleted " + d.name + "."); save(); render();
+}
+function disarmAll(){
+  Object.keys(armed).forEach(function(k){ clearTimeout(armed[k]); }); armed = {};
+  document.querySelectorAll("button.armed").forEach(function(b){ b.classList.remove("armed"); b.textContent = b.getAttribute("data-label"); });
+}
+
+// ---- drawing the page (always as plain text) ----
+function render(){
+  $("serve").value = state.serve;
+  var n = state.dishes.length;
+  $("dishCount").textContent = n === 0 ? "No dishes yet" : n === 1 ? "1 dish" : n + " dishes";
+  var ul = $("dishes"); while (ul.firstChild) ul.removeChild(ul.firstChild);
+  state.dishes.forEach(function(d){
+    var li = el("li", d.id === editing ? "editing" : ""), info = el("div", "info");
+    info.appendChild(el("div", "nm", d.name));
+    info.appendChild(el("div", "det", "Prep " + dur(d.prep) + " · Cook " + dur(d.cook) + " · Rest " + dur(d.rest) + (d.oven ? " · Oven" : "")));
+    li.appendChild(info);
+    var e = el("button", "b", "Edit"); e.type = "button"; e.setAttribute("data-act", "edit"); e.setAttribute("data-id", d.id); e.setAttribute("data-label", "Edit");
+    var x = el("button", "b warn", "Delete"); x.type = "button"; x.setAttribute("data-act", "del"); x.setAttribute("data-id", d.id); x.setAttribute("data-label", "Delete");
+    var bt = el("div", "btns"); bt.appendChild(e); bt.appendChild(x); li.appendChild(bt); ul.appendChild(li);
+  });
+  var ol = $("timeline"), cl = $("clashes");
+  while (ol.firstChild) ol.removeChild(ol.firstChild);
+  while (cl.firstChild) cl.removeChild(cl.firstChild);
+  $("empty").hidden = n > 0; $("sum").hidden = n === 0;
+  if (!n) return;
+  var r = schedule(state.serve, state.dishes);
+  var c = clock(r.first);
+  $("sum").textContent = "Start at " + c.time + (c.dayLabel ? " (" + c.dayLabel.toLocaleLowerCase("en-AU") + ")" : "") + ". That's " + dur(toMin(state.serve) - r.first) + " before you eat.";
+  r.clashes.forEach(function(x){ cl.appendChild(el("p", "clash", x.text)); });
+  r.steps.forEach(function(s){
+    var li = el("li", "k-" + s.kind), t = el("span", "t", s.time), w = el("span", "w", s.text);
+    li.appendChild(t);
+    if (s.dayLabel) w.appendChild(el("span", "day", s.dayLabel));
+    li.appendChild(w); ol.appendChild(li);
+  });
+}
+
+// ---- buttons ----
+$("addDish").addEventListener("click", submit);
+$("cancelEdit").addEventListener("click", cancelEdit);
+["dishName", "prep", "cook", "rest"].forEach(function(id){ $(id).addEventListener("keydown", function(e){ if (e.key === "Enter") submit(); }); });
+$("serve").addEventListener("change", function(){ var v = $("serve").value; if (okTime(v)) { state.serve = v; save(); render(); } else { $("serve").value = state.serve; } });
+$("dishes").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-act]"); if (!b) return;
+  var id = parseInt(b.getAttribute("data-id"), 10);
+  if (b.getAttribute("data-act") === "edit") edit(id); else del(id, b);
+});
+$("reset").setAttribute("data-label", "Clear everything");
+$("reset").addEventListener("click", function(){
+  var b = $("reset");
+  if (!armed.reset) { disarmAll(); armed.reset = setTimeout(disarmAll, 5000); b.classList.add("armed"); b.textContent = "Tap again to clear everything"; return; }
+  disarmAll(); state = fresh(); editing = null; fillForm(null); save(); render(); say("Cleared. Start again whenever you like.");
+});
+
+window.LunchTimeline = {
+  state: function(){ return JSON.parse(JSON.stringify(state)); },
+  load: load,
+  schedule: function(serve, dishes){ return schedule(serve, clean({serve: serve, dishes: dishes}).dishes); },
+  clock: function(m){ return clock(m); }
+};
+load();
+})();
+</script>
+</body>
+</html>
